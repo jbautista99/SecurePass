@@ -44,7 +44,7 @@ SecurePass: Intelligent Authentication & Account Security Platform
    7.5 Security Alert Testing
    7.6 Login Monitoring Testing
 
-8. Conclusion & Future Work
+8. Conclusion And Future Work
    8.1 Project Summary
    8.2 Lessons Learned
    8.3 Future Development

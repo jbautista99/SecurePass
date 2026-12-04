@@ -24,10 +24,95 @@ ABSTRACT
 
 I.	INTRODUCTION
     1.1 Project Overview
+-   SecurePass is a cybersecurity-focused senior design project.
+-	Developed to improve account security and authentication processes.
+-	Built using Python, FastAPI, SQLite, bcrypt, Git, GitHub, and Visual Studio Code.
+-	Combines authentication, password security, and geofencing technologies.
+-	Provides user registration and login functionality.
+-	Evaluates password strength and common password usage.
+-	Uses geofencing to evaluate login locations.
+-	Assigns risk levels to login attempts.
+-	Generates security alerts for suspicious login activity.
+-	Records login activity and alert history.
+-	A learning project designed for cybersecurity concepts and secure authentication practices.
     1.2 Project Objectives
+    Primary Objectives -
+-	Provide secure user registration.
+-	Provide secure user authentication.
+-	Store passwords securely using bcrypt hashing.
+-	Help users create stronger passwords.
+-	Detect weak or commonly used passwords.
+-	Implement geofencing-based security monitoring.
+-	Evaluate login attempts based on geographic location.
+-	Classify login attempts using risk levels.
+-	Generate security alerts for unauthorized locations.
+-	Maintain login history records.
+-	Maintain security alert history records.
+    Secondary Objectives -
+-	Demonstrate secure software development practices.
+-	Integrate multiple cybersecurity concepts into one platform.
+-	Provide a practical example of geofencing-based account security.
+-	Create a project suitable for a senior design capstone experience.
     1.3	Problem Statement
+    Current Problems -
+-	Many users create weak passwords.
+-	Users frequently reuse passwords across multiple accounts.
+-	Weak passwords increase vulnerability to credential theft.
+-	Stolen credentials can result in unauthorized account access.
+-	Traditional authentication systems often rely only on usernames and passwords.
+-	Login systems may not evaluate the location of access attempts.
+-	Unauthorized login attempts can occur from unexpected locations.
+-	Users may not receive notification of suspicious login activity.
+    Problems SecurePass Attempts To Solve -
+-	Improve password security awareness.
+-	Improve authentication security.
+-	Detect suspicious login locations.
+-	Provide geofencing-based monitoring.
+-	Evaluate login activity using risk assessment.
+-	Generate alerts for suspicious access attempts.
+-	Record security events for future review.
     1.4	Scope Of The Project
+    Project Scope -
+-	SecurePass is a web-based account security platform.
+-	Developed as a cybersecurity-focused senior design project.
+-	Supports user registration and login functionality.
+-	Uses bcrypt hashing to securely store passwords.
+-	Performs password strength analysis.
+-	Detects weak and commonly used passwords.
+-	Simulates geofencing through regional location validation.
+-	Supports Southwest regional geofences.
+-	Evaluates login locations.
+-	Assigns risk levels based on login locations.
+-	Generates security alerts for suspicious login attempts.
+-	Maintains login activity history.
+-	Maintains security alert history.
+    Current Project Limitations -
+-	Does not use real GPS data.
+-	Does not use live location services.
+-	Does not integrate with Google Maps APIs.
+-	Does not currently provide multi-region geofence management.
+-	Does not currently enforce denial based on location.
+-	Focuses on simulated geofencing and security monitoring.
     1.5	Significance Of The Study
+    Importance Of The Project -
+-	Password security remains a major cybersecurity concern.
+-	Weak passwords continue to contribute to unauthorized access incidents.
+-	Many systems rely only on usernames and passwords.
+-	Additional security mechanisms can improve account protection.
+-	Geofencing provides another layer of security.
+-	Risk-based authentication can help detect suspicious login activity.
+-	Security monitoring can improve visibility into potential threats.
+    Educational Significance -
+-	Demonstrates cybersecurity concepts in a practical application.
+-	Combines authentication, password security, geofencing, and monitoring.
+-	Provides hands-on experience with secure software development.
+-	Demonstrates the use of Python, FastAPI, SQLite, and bcrypt.
+-	Supports learning in cybersecurity and information technology.
+    Project Significance -
+-	Shows how geographic information can support authentication decisions.
+-	Demonstrates integration of multiple security technologies.
+-	Provides a foundation for future security enhancements.
+-	Demonstrates the practical implementation of geofencing-based account security.
 
 II.	BACKGROUND / LITERATURE REVIEW
     2.1 Password Security
