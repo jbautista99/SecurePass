@@ -1,0 +1,380 @@
+SecurePass: Intelligent Authentication & Account Security Platform
+Final Report
+My Senior Design Project
+Presented to the Faculty of
+California State University Dominguez Hills
+In Partial Fulfillment of
+the Requirements for the 
+Bachelor’s Degree in Information Technology
+by
+Jeremiah R Pallera-Bautista
+Fall 2026
+
+PROJECT: CONSTRUCTION OF MODERN SOLUTIONS FOR ACCOUNT SECURITY, INTELLIGENT AUTHENTICATION, GEOFENCING-BASED ACCESS CONTROL, & SECURITY MONITORING. SECUREPASS: INTELLIGENT AUTHENTICATION & ACCOUNT SECURITY PLATFORM
+AUTHOR: JEREMIAH R PALLERA-BAUTISTA
+
+ACKNOWLEDGEMENTS
+I would like to acknowledge California State University Dominguez Hills (CSUDH), Professor Alireza Izaddoost, CSUDH Information Technology (IT), the CSUDH Toro Learning and Testing Center (TLTC), and the CSUDH Computer Science Department for their invaluable contributions in helping me earn my Bachelor of Science in Information Technology Degree. The expertise, guidance, professionalism, and support provided by these commendable individuals and nurturing communities played a crucial role in my academic journey. It is only necessary that I recognize and appreciate their efforts. Not only did these people help me develop as a university student, but also as a person, an independent thinker, and life-long learner. With the completion of this project, and the support of the CSUDH community. I look forward to bettering myself.
+
+TABLE OF CONTENTS
+ACKNOWLEDGEMENTS ............. ii
+FIGURES ...................... iii
+ABSTRACT ..................... iv
+I. INTRODUCTION .............. TBD
+II. BACKGROUND / LITERATURE REVIEW ........ TBD
+III. METHODOLOGY ............. TBD
+IV. MODEL / SYSTEM IMPLEMENTATION ........ TBD
+V. RESULTS / EVALUATION ...... TBD
+VI. CONCLUSION AND FUTURE WORK ........ TBD
+VII. REFERENCES .............. TBD
+VIII. GLOSSARY ............... TBD
+
+FIGURES
+Figure 1. SecurePass System Architecture
+Figure 2. User Registration Process
+Figure 3. User Login Process
+Figure 4. Password Strength Analysis Results
+Figure 5. Geofencing Workflow
+Figure 6. Risk Assessment Workflow
+Figure 7. Security Alert Generation
+Figure 8. Security Alert History
+Figure 9. Login Activity History
+Figure 10. Geofencing Authentication Integration
+
+ABSTRACT
+This final report presents SecurePass, an Intelligent Authentication & Account Security Platform developed as a Senior Design project. The system was designed to improve account security through secure authentication, password strength analysis, geofencing-based access control, risk assessment, security alert generation, and login activity monitoring.
+SecurePass was implemented using Python, FastAPI, SQLite, bcrypt, Git, GitHub, and Visual Studio Code. The project evolved from a password security application into a geofencing-focused security monitoring platform. The final system integrates authentication, password security, geofencing validation, risk assessment, security alert history tracking, and login activity logging.
+The report discusses the background research, development methodology, implementation process, testing results, project outcomes, and future development opportunities.
+
+I. INTRODUCTION
+1.1 Project Overview
+-	SecurePass is a cybersecurity-focused senior design project.
+-	Developed to improve account security and authentication processes.
+-	Built using Python, FastAPI, SQLite, bcrypt, Git, GitHub, and Visual Studio Code.
+-	Combines authentication, password security, and geofencing technologies.
+-	Provides user registration and login functionality.
+-	Evaluates password strength and common password usage.
+-	Uses geofencing to evaluate login locations.
+-	Assigns risk levels to login attempts.
+-	Generates security alerts for suspicious login activity.
+-	Records login activity and alert history.
+-	A learning project designed for cybersecurity concepts and secure authentication practices.
+1.2 Project Objectives
+Primary Objectives -
+-	Provide secure user registration.
+-	Provide secure user authentication.
+-	Store passwords securely using bcrypt hashing.
+-	Help users create stronger passwords.
+-	Detect weak or commonly used passwords.
+-	Implement geofencing-based security monitoring.
+-	Evaluate login attempts based on geographic location.
+-	Classify login attempts using risk levels.
+-	Generate security alerts for unauthorized locations.
+-	Maintain login history records.
+-	Maintain security alert history records.
+Secondary Objectives -
+-	Demonstrate secure software development practices.
+-	Integrate multiple cybersecurity concepts into one platform.
+-	Provide a practical example of geofencing-based account security.
+-	Create a project suitable for a senior design capstone experience.
+1.3 Problem Statement
+Current Problems -
+-	Many users create weak passwords.
+-	Users frequently reuse passwords across multiple accounts.
+-	Weak passwords increase vulnerability to credential theft.
+-	Stolen credentials can result in unauthorized account access.
+-	Traditional authentication systems often rely only on usernames and passwords.
+-	Login systems may not evaluate the location of access attempts.
+-	Unauthorized login attempts can occur from unexpected locations.
+-	Users may not receive notification of suspicious login activity.
+Problems SecurePass Attempts To Solve -
+-	Improve password security awareness.
+-	Improve authentication security.
+-	Detect suspicious login locations.
+-	Provide geofencing-based monitoring.
+-	Evaluate login activity using risk assessment.
+-	Generate alerts for suspicious access attempts.
+-	Record security events for future review.
+1.4 Scope of the Project
+Project Scope -
+-	SecurePass is a web-based account security platform.
+-	Developed as a cybersecurity-focused senior design project.
+-	Supports user registration and login functionality.
+-	Uses bcrypt hashing to securely store passwords.
+-	Performs password strength analysis.
+-	Detects weak and commonly used passwords.
+-	Simulates geofencing through regional location validation.
+-	Supports Southwest regional geofences.
+-	Evaluates login locations.
+-	Assigns risk levels based on login locations.
+-	Generates security alerts for suspicious login attempts.
+-	Maintains login activity history.
+-	Maintains security alert history.
+Current Project Limitations -
+-	Does not use real GPS data.
+-	Does not use live location services.
+-	Does not integrate with Google Maps APIs.
+-	Does not currently provide multi-region geofence management.
+-	Does not currently enforce denial based on location.
+-	Focuses on simulated geofencing and security monitoring.
+1.5 Significance of the Study
+Importance of the Project -
+-	Password security remains a major cybersecurity concern.
+-	Weak passwords continue to contribute to unauthorized access incidents.
+-	Many systems rely only on usernames and passwords.
+-	Additional security mechanisms can improve account protection.
+-	Geofencing provides another layer of security.
+-	Risk-based authentication can help detect suspicious login activity.
+-	Security monitoring can improve visibility into potential threats.
+Educational Significance -
+-	Demonstrates cybersecurity concepts in a practical application.
+-	Combines authentication, password security, geofencing, and monitoring.
+-	Provides hands-on experience with secure software development.
+-	Demonstrates the use of Python, FastAPI, SQLite, and bcrypt.
+-	Supports learning in cybersecurity and information technology.
+Project Significance -
+-	Shows how geographic information can support authentication decisions.
+-	Demonstrates integration of multiple security technologies.
+-	Provides a foundation for future security enhancements.
+-	Demonstrates the practical implementation of geofencing-based account security.
+
+II. BACKGROUND / LITERATURE REVIEW
+   2.1 Password Security
+-	Passwords serve as the first line of defense in most authentication systems.
+-	Weak passwords are vulnerable to brute-force attacks.
+-	Weak passwords are vulnerable to dictionary attacks.
+-	Password reuse increases security risks.
+-	Credential stuffing attacks rely on reused passwords.
+-	Strong passwords typically include: Uppercase Letters, Lowercase Letters, Numbers, and Symbols.
+-	Password complexity improves account security. 
+-	Password security remains a major cybersecurity concern.
+2.2 Authentication Systems
+-	Authentication verifies user identity.
+-	Common authentication methods are: Username + Password, Token-Based Authentication, Multi-Factor Authentication, and Biometric Authentication.
+-	Authentication is a critical component of cybersecurity.
+-	Poor authentication controls can lead to unauthorized access.
+-	SecurePass focuses on credential-based authentication enhanced by geofencing and monitoring.
+2.3 Geofencing Technology
+-	Geofencing creates a virtual geographic boundary.
+-	Geofencing is commonly used in: Cybersecurity, Mobile Applications, Asset Tracking, and Location-Based Services.
+-	Geographic location can be used to evaluate access attempts.
+-	Geofencing can detect suspicious activity from unexpected locations.
+-	SecurePass uses simulated geofencing and does not rely on live GPS data.
+-	Southwest Region Includes: California, Nevada, Arizona, New Mexico, Utah, and Colorado.
+2.4 Security Monitoring Systems
+-	Security monitoring improves visibility into system activity.
+-	Monitoring systems assist in threat detection.
+-	Monitoring systems help identify suspicious behavior.
+-	Logged activity can support investigations.
+-	Historical records help identify patterns.
+-	Security alerts improve awareness of potentially malicious activity.
+-	SecurePass records login activity and security alerts.
+2.5 Password Hashing with bcrypt
+-	Hashing protects stored passwords.
+-	bcrypt is a password hashing algorithm.
+-	bcrypt is designed to resist brute-force attacks.
+-	bcrypt generates unique salts for passwords.
+-	Passwords are not stored in plaintext.
+-	SecurePass uses bcrypt during registration.
+-	SecurePass uses bcrypt during login validation.
+2.6 Risk-Based Authentication
+-	Risk-Based authentication evaluates contextual information.
+-	Geographic location can influence risk assessment.
+-	Different risk levels provide flexibility in security decisions.
+-	Risk categorizations used in SecurePass: Low, Medium, and High.
+-	SecurePass uses location validation to determine risk levels.
+-	Suspicious SecurePass login locations trigger alerts.
+
+III. METHODOLOGY
+   3.1 Development Methodology
+-	Incremental development approach.
+-	Feature-by-feature implementation.
+-	Testing performed after each feature.
+-	GitHub used for version control.
+-	Documentation updated throughout development.
+3.2	Tools & Technologies
+Microsoft Copilot -
+-	AI-assisted development tool used for project planning, debugging support, documentation organization, report structuring, and software development guidance.
+Python -
+-	Core programming language.
+FastAPI -
+-	Backend framework.
+-	REST API development.
+SQLite -
+-	Local database.
+-	User information storage.
+bcrypt -
+-	Password hashing.
+Git -
+-	Version control.
+GitHub -
+-	Repository hosting.
+-	Project tracking.
+Visual Studio Code -
+-	Development environment.
+3.3	Testing Approach
+-	Swagger UI used for endpoint testing.
+-	Registration testing performed.
+-	Login testing performed.
+-	Password-strength testing performed.
+-	Geofencing testing performed.
+-	Security alert testing performed.
+-	Login history testing performed.
+-	Security alert history testing performed.
+
+IV. MODEL / SYSTEM IMPLEMENTATION
+   4.1 User Registration System
+-	Endpoint: POST /register.
+-	Accepts email and password.
+-	Stores account in SQLite database.
+-	Prevents duplicate registrations.
+-	Password hashed before storage.
+   4.2 User Login System
+-	Endpoint POST /login.
+-	Validates credentials.
+-	Uses bcrypt verification.
+-	Integrated with geofencing workflow.
+   4.3 Password Hashing (bcrypt)
+-	Hash generated during registration.
+-	Passwords never stored in plaintext.
+-	Verification performed during login.
+   4.4 Password Strength Analysis
+Checks -
+-	Length
+-	Uppercase Letters
+-	Lowercase Letters
+-	Numbers
+-	Symbols
+-	Common Passwords
+Produces -
+-	Feedback
+-	Recommendations
+   4.5 Regional Geofence Simulation
+Approved Region(s) -
+-	California
+-	Nevada
+-	Arizona
+-	New Mexico
+-	Utah
+-	Colorado
+Location Categories -
+-	Inside Geofence
+-	Outside Region
+-	Invalid Location
+   4.6 Risk Assessment
+Low Risk -
+-	Approved Location(s)
+Medium Risk -
+-	Outside Region
+High Risk -
+-	Invalid Location
+   4.7 Security Alert Generation
+Generated When -
+-	Location is outside geofence.
+-	Invalid location submitted.
+Alerts Include -
+-	Timestamp
+-	Location
+-	Risk Level
+-	Alert Message
+   4.8 Login Activity Logging
+Stores -
+-	Timestamp
+-	Location
+-	Result
+Used For -
+-	Monitoring
+-	Historical Review
+4.9 Security Alert History
+-	Stores generated alerts.
+-	Endpoint: GET /security-alerts.
+Includes -
+-	Timestamp
+-	Location
+-	Risk Level
+-	Alert Message
+
+V. RESULTS / EVALUATION
+5.1 Authentication Testing
+-	Successful registration.
+-	Successful login.
+-	Incorrect password handling.
+-	Duplicate account detection.
+5.2 Password Analysis Testing
+-	Weak password results.
+-	Strong password results.
+-	Common password detection
+5.3 Geofencing Testing
+California -
+-	Inside Geofence
+Nevada -
+-	Inside Geofence
+Texas -
+-	Outside Region
+Florida -
+-	Outside Region
+AAA123 -
+-	Invalid Location
+5.4 Risk Assessment Testing
+Low Risk -
+-	California 
+Medium Risk -
+-	Texas
+High Risk -
+-	AAA123
+5.5 Security Alert Testing
+-	Alert generation validated.
+-	Alert history validated.
+-	Alert retrieval validated.
+5.6 Login Monitoring Testing
+-	Login activity successfully recorded.
+-	Login history successfully retrieved.
+-	Monitoring workflow validated.
+
+VI. CONCLUSION AND FUTURE WORK
+   6.1 Project Summary
+-	SecurePass successfully developed.
+-	Authentication systems implemented.
+-	Password security features implemented.
+-	Geofencing features implemented
+-	Security monitoring implemented.
+   6.2 Lessons Learned
+-	Secure software development practices.
+-	API development with FastAPI.
+-	Database management with SQLite.
+-	Password hashing techniques.
+-	Git and GitHub workflows.
+-	Project planning and documentation.
+   6.3 Future Development
+Multi-Region Geofence Management -
+-	Multiple geographic regions.
+-	Region-specific policies.
+Location-Based Access Control -
+-	Allow access.
+-	Restrict access.
+-	Deny access.
+Expanded Login Monitoring -
+-	Additional monitoring features.
+-	Long-term activity analysis.
+Enhanced Risk Assessment -
+-	Additional risk criteria.
+-	More granular risk classifications.
+
+VII. REFERENCES
+-	FastAPI Documentation
+-	bcrypt Documentation
+-	SQLite Documentation
+-	Python Documentation
+-	OWASP Authentication Cheat Sheet
+-	NIST Digital Identity Guidelines
+-	Microsoft Copilot. AI-assisted tool used for project planning, debugging support, documentation organization, report structuring, and software development guidance during the development of SecurePass. Microsoft Corporation.
+
+VIII. GLOSSARY
+Authentication - The process of verifying a user’s identity.
+bcrypt - A password hashing algorithm.
+Credential Theft - The unauthorized acquisition of login credentials.
+Geofencing - A virtual geographic boundary used for monitoring or access control.
+Password Hashing - The process of converting a password into a secure hash value.
+Risk Assessment - The process of evaluating potential security risks.
+SQLite - A lightweight relational database management system. 
+Swagger UI - A web interface used for testing API endpoints.
