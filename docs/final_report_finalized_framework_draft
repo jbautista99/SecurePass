@@ -139,7 +139,7 @@ Project Significance -
 -	Demonstrates the practical implementation of geofencing-based account security.
 
 II. BACKGROUND / LITERATURE REVIEW
-   2.1 Password Security
+2.1 Password Security
 -	Passwords serve as the first line of defense in most authentication systems.
 -	Weak passwords are vulnerable to brute-force attacks.
 -	Weak passwords are vulnerable to dictionary attacks.
@@ -186,7 +186,7 @@ II. BACKGROUND / LITERATURE REVIEW
 -	Suspicious SecurePass login locations trigger alerts.
 
 III. METHODOLOGY
-   3.1 Development Methodology
+3.1 Development Methodology
 -	Incremental development approach.
 -	Feature-by-feature implementation.
 -	Testing performed after each feature.
@@ -223,22 +223,22 @@ Visual Studio Code -
 -	Security alert history testing performed.
 
 IV. MODEL / SYSTEM IMPLEMENTATION
-   4.1 User Registration System
+4.1 User Registration System
 -	Endpoint: POST /register.
 -	Accepts email and password.
 -	Stores account in SQLite database.
 -	Prevents duplicate registrations.
 -	Password hashed before storage.
-   4.2 User Login System
+4.2 User Login System
 -	Endpoint POST /login.
 -	Validates credentials.
 -	Uses bcrypt verification.
 -	Integrated with geofencing workflow.
-   4.3 Password Hashing (bcrypt)
+4.3 Password Hashing (bcrypt)
 -	Hash generated during registration.
 -	Passwords never stored in plaintext.
 -	Verification performed during login.
-   4.4 Password Strength Analysis
+4.4 Password Strength Analysis
 Checks -
 -	Length
 -	Uppercase Letters
@@ -249,7 +249,7 @@ Checks -
 Produces -
 -	Feedback
 -	Recommendations
-   4.5 Regional Geofence Simulation
+4.5 Regional Geofence Simulation
 Approved Region(s) -
 -	California
 -	Nevada
@@ -261,14 +261,14 @@ Location Categories -
 -	Inside Geofence
 -	Outside Region
 -	Invalid Location
-   4.6 Risk Assessment
+4.6 Risk Assessment
 Low Risk -
 -	Approved Location(s)
 Medium Risk -
 -	Outside Region
 High Risk -
 -	Invalid Location
-   4.7 Security Alert Generation
+4.7 Security Alert Generation
 Generated When -
 -	Location is outside geofence.
 -	Invalid location submitted.
@@ -277,7 +277,7 @@ Alerts Include -
 -	Location
 -	Risk Level
 -	Alert Message
-   4.8 Login Activity Logging
+4.8 Login Activity Logging
 Stores -
 -	Timestamp
 -	Location
@@ -332,20 +332,20 @@ High Risk -
 -	Monitoring workflow validated.
 
 VI. CONCLUSION AND FUTURE WORK
-   6.1 Project Summary
+6.1 Project Summary
 -	SecurePass successfully developed.
 -	Authentication systems implemented.
 -	Password security features implemented.
 -	Geofencing features implemented
 -	Security monitoring implemented.
-   6.2 Lessons Learned
+6.2 Lessons Learned
 -	Secure software development practices.
 -	API development with FastAPI.
 -	Database management with SQLite.
 -	Password hashing techniques.
 -	Git and GitHub workflows.
 -	Project planning and documentation.
-   6.3 Future Development
+6.3 Future Development
 Multi-Region Geofence Management -
 -	Multiple geographic regions.
 -	Region-specific policies.
